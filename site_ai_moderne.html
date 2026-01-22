@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Future</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: slideDown 1s ease;
+    }
+    nav a {
+      color: #00eaff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      min-height: 100vh;
+      padding: 60px 20px;
+      animation: fadeIn 1.5s ease;
+    }
+    h1, h2 {
+      color: #00eaff;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+    .chat-box {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .messages {
+      height: 300px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    .message {
+      margin: 8px 0;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      background: #00eaff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🤖 AI Future</h2>
+    <nav>
+      <a href="#home">Accueil</a>
+      <a href="#info">Infos AI</a>
+      <a href="#chat">AI Chat</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h1>Bienvenue dans le futur de l'Intelligence Artificielle</h1>
+    <div class="card">
+      <p>L'intelligence artificielle transforme le monde : santé, éducation, business et créativité.</p>
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995" alt="AI image" />
+    </div>
+  </section>
+
+  <section id="info">
+    <h2>Pourquoi l'AI est importante ?</h2>
+    <div class="card">
+      <p>✔ Automatisation intelligente<br/>✔ Analyse de données rapide<br/>✔ Assistants virtuels avancés</p>
+      <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e" alt="Tech AI" />
+    </div>
+    <div class="card">
+      <p>L'AI aide les humains à être plus créatifs et plus efficaces chaque jour.</p>
+    </div>
+  </section>
+
+  <section id="chat">
+    <h2>AI Chat (démo)</h2>
+    <div class="chat-box">
+      <div class="messages" id="messages"></div>
+      <input id="userInput" type="text" placeholder="Écris un message..." />
+      <button onclick="sendMessage()">Envoyer</button>
+    </div>
+  </section>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const messages = document.getElementById('messages');
+      if (input.value.trim() === '') return;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message';
+      userMsg.textContent = '👤 ' + input.value;
+      messages.appendChild(userMsg);
+
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'message';
+      aiMsg.textContent = '🤖 AI: Je suis une démo. Connecte-moi à une vraie API AI pour plus !';
+      messages.appendChild(aiMsg);
+
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
